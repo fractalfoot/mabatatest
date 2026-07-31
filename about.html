@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Nature Contact</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-header { padding: 4rem 0 3rem; border-bottom: 0.5px solid var(--border); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+    .story-photo { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; }
+    .story-photo-caption { font-family: var(--font-mono); font-size: 11px; color: var(--mid); margin-top: 8px; }
+    .mission-block { border-left: 2px solid var(--green); padding-left: 1.25rem; margin: 1.5rem 0; }
+    .mission-block p { font-size: 1.05rem; color: #333; line-height: 1.7; }
+    .team-section { margin-top: 3rem; }
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+    .team-photo-card { border-radius: 12px; overflow: hidden; border: 0.5px solid var(--border); }
+    .team-photo-card img { width: 100%; height: 280px; object-fit: cover; object-position: center 20%; display: block; }
+    .team-photo-caption { padding: 12px 14px; background: white; }
+    .team-photo-caption strong { font-size: 14px; font-weight: 500; display: block; margin-bottom: 2px; }
+    .team-photo-caption span { font-size: 12px; color: var(--mid); }
+    .team-card { background: white; border: 0.5px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+    .team-name { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+    .team-role { font-size: 13px; color: var(--mid); margin-bottom: 0.75rem; }
+    .team-bio { font-size: 14px; color: #555; line-height: 1.6; }
+    .partner-row { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
+    .partner-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: white; border: 0.5px solid var(--border); border-radius: 8px; }
+    .partner-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); margin-top: 5px; flex-shrink: 0; }
+    .partner-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+    .partner-desc { font-size: 13px; color: #555; line-height: 1.5; }
+    .mushroom-feature { border-radius: 12px; overflow: hidden; margin: 2rem 0; position: relative; }
+    .mushroom-feature img { width: 100%; height: 320px; object-fit: cover; object-position: center 40%; display: block; }
+    .mushroom-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem 1.25rem; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); color: white; font-size: 13px; line-height: 1.5; }
+    @media (max-width: 768px) {
+      .story-grid, .team-grid { grid-template-columns: 1fr; }
+      .story-photo { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="25" cy="25" r="22" fill="#7B3FE4"/>
+      <circle cx="55" cy="25" r="22" fill="#2DB84B"/>
+      <circle cx="25" cy="25" r="12" fill="#F5F5F0"/>
+      <circle cx="55" cy="25" r="12" fill="#F5F5F0"/>
+      <polygon points="25,10 20,22 30,22" fill="#2DB84B"/>
+      <rect x="22" y="22" width="6" height="8" fill="#2DB84B"/>
+    </svg>
+    Nature Contact
+  </div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="dashboard.html">Live data</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mabata.html">Mabata</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="container-narrow">
+    <p class="eyebrow">Our story</p>
+    <h1 style="font-size:2.4rem">We've been watching a tiny forest grow. Now we're building the tools to prove it's working.</h1>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="story-grid">
+      <div>
+        <p class="eyebrow">Why we exist</p>
+        <h2>From day camp to data platform</h2>
+        <div class="mission-block">
+          <p>The Finding Urban Nature team has spent years running STEM outreach for underserved communities in Montréal — day camps funded by Canada Summer Jobs and ACTUA, taking kids to green spaces across NDG and CDN-NDG.</p>
+        </div>
+        <p style="font-size:15px;color:#444;line-height:1.7;margin-bottom:1rem">When the city closed our green space, we started using a tiny forest planted by UPS near our neighbourhood. 600 trees arrived one morning with no sign, no community engagement, no follow-up. We threw a birthday party for it. We watched it grow. And we realized nobody was measuring whether it was actually working.</p>
+        <p style="font-size:15px;color:#444;line-height:1.7">That question — <em>is this planting working?</em> — is what Nature Contact was built to answer. Not just for our tiny forest. For every municipality, university, and community group that has made a sustainability commitment and planted trees to meet it, without any way to know if those trees are doing what they're supposed to do.</p>
+      </div>
+      <div>
+        <img class="story-photo" src="../images/measure-tiny-forest.jpg" alt="Researcher lying on the forest floor carefully measuring a young sapling in the NDG tiny forest" />
+        <p class="story-photo-caption">NDG tiny forest · measuring growth, October 2025</p>
+      </div>
+    </div>
+
+    <div class="mushroom-feature">
+      <img src="../images/mushrooms.jpg" alt="Dense cluster of tiny mushrooms emerging from wood chip mulch at the tiny forest, with the planting blurred behind" />
+      <div class="mushroom-caption">Fungi emerging from the mulch — evidence the soil ecosystem is activating exactly as the Miyawaki method predicts · Terry Fox, 2025</div>
+    </div>
+
+    <div class="team-section">
+      <p class="eyebrow">The team</p>
+      <h2>People who actually go to the forest</h2>
+      <div class="team-grid">
+        <div class="team-photo-card">
+          <img src="../images/karen-selfie.jpg" alt="Karen at the Terry Fox tiny forest, the dense planting visible behind her" />
+          <div class="team-photo-caption">
+            <strong>Karen — co-founder</strong>
+            <span>McGill · soundscape ecology · government · urban nature outreach</span>
+          </div>
+        </div>
+        <div class="team-photo-card">
+          <img src="../images/team-measuring.jpg" alt="Three team members clustered together measuring a plant with clipboard and phone in the tiny forest" />
+          <div class="team-photo-caption">
+            <strong>The team in the field</strong>
+            <span>McGill & Concordia co-founders + McGill engineering student</span>
+          </div>
+        </div>
+        <div class="team-photo-card">
+          <img src="../images/tape-measure.jpg" alt="Team member kneeling with a tape measure reaching up into a pine tree, clipboard on the ground" />
+          <div class="team-photo-caption">
+            <strong>Fieldwork · October 2025</strong>
+            <span>Monthly monitoring sessions at Terry Fox and NDG sites</span>
+          </div>
+        </div>
+        <div class="team-photo-card">
+          <img src="../images/fieldwork-summer.jpg" alt="Researcher with clipboard sitting in dense green summer planting, measuring and recording tree data" />
+          <div class="team-photo-caption">
+            <strong>Summer monitoring</strong>
+            <span>Tracking growth across the full season</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card" style="margin-top:1.5rem;border-left:2px solid var(--purple);border-radius:0 12px 12px 0">
+        <div class="team-name">We're early — and honest about it</div>
+        <div class="team-role">Prototype stage · Fall 2026 deployment</div>
+        <div class="team-bio">We're placing our first three to four monitoring stations this fall. We're looking for founding partner sites who want real data from day one and are willing to help shape what we build.</div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:3rem 0"></div>
+
+    <p class="eyebrow">Partners & collaborators</p>
+    <h2>We integrate — we don't compete</h2>
+    <p style="color:#555;font-size:15px;margin-top:0.75rem;max-width:600px">Nature Contact is an integrator in a system that's currently fragmented. We work with the best available instruments and research communities, and contribute all data back to open-source databases.</p>
+
+    <div class="partner-row">
+      <div class="partner-item">
+        <div class="partner-dot"></div>
+        <div>
+          <div class="partner-name">Open Scribe Labs — BirdWeather PUC</div>
+          <div class="partner-desc">California-based maker of the BirdWeather PUC, the AI-powered bioacoustics sensor at the core of our monitoring stations. Their BirdNET integration identifies over 6,000 species from audio.</div>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-dot" style="background:var(--green)"></div>
+        <div>
+          <div class="partner-name">Green Communities Canada</div>
+          <div class="partner-desc">A national network of organizations planting tiny forests using the Miyawaki method, active in Kingston, Gatineau, Calgary, Nova Scotia, and across Canada.</div>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-dot"></div>
+        <div>
+          <div class="partner-name">ETS — sustainability engineering lab</div>
+          <div class="partner-desc">Partner on power management technology, including solar and wind integration for remote deployment.</div>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-dot" style="background:var(--green)"></div>
+        <div>
+          <div class="partner-name">Concordia University — urban ecology lab</div>
+          <div class="partner-desc">Research partner with expertise in urban biodiversity and soundscape ecology.</div>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-dot"></div>
+        <div>
+          <div class="partner-name">BirdNET open-source database</div>
+          <div class="partner-desc">All species detection data feeds into the open BirdNET database, contributing to a global record of urban biodiversity available for carbon modelling and ecological research.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:white;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:4rem 0">
+  <div class="container-narrow" style="text-align:center">
+    <p class="eyebrow">Founding partners</p>
+    <h2>We're placing our first stations this fall</h2>
+    <p style="color:var(--mid);margin-top:0.75rem;margin-bottom:2rem">Three to four sites across Canada. If you're managing an urban planting and want real outcome data from day one, we want to hear from you.</p>
+    <a href="contact.html" class="btn btn-primary">Get in touch</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nature Contact. Montréal, Québec.</p>
+  <nav><ul class="nav-links">
+    <li><a href="dashboard.html">Live data</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mabata.html">Mabata</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+</footer>
+</body>
+</html>

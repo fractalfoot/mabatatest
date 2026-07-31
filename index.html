@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nature Contact — Know if your trees are working</title>
+  <meta name="description" content="Nature Contact gives municipalities, universities, and community planters the data to make decisions, meet sustainability commitments, and show results." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14,14,14,0.85) 0%, rgba(14,14,14,0.25) 60%, rgba(14,14,14,0.0) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2rem 4.5rem;
+      max-width: 1080px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 1rem;
+    }
+    .hero-headline {
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: white;
+      max-width: 700px;
+    }
+    .hero-headline em { font-style: normal; color: #5DE890; }
+    .hero-sub {
+      margin-top: 1.25rem;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 2rem; flex-wrap: wrap; }
+    .btn-light {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 11px 24px; border-radius: 6px; font-size: 14px;
+      font-weight: 500; cursor: pointer; font-family: var(--font-body);
+      text-decoration: none; transition: opacity 0.15s;
+      background: white; color: var(--black);
+    }
+    .btn-light:hover { opacity: 0.88; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 11px 24px; border-radius: 6px; font-size: 14px;
+      font-weight: 500; cursor: pointer; font-family: var(--font-body);
+      text-decoration: none; transition: background 0.15s;
+      background: transparent; color: white;
+      border: 0.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .photo-caption {
+      position: absolute; bottom: 1.25rem; right: 2rem; z-index: 3;
+      font-family: var(--font-mono); font-size: 10px;
+      color: rgba(255,255,255,0.35); letter-spacing: 0.06em;
+    }
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 0.5px solid var(--border);
+      border-radius: 12px; overflow: hidden; margin-top: 2.5rem;
+    }
+    .how-cell { background: white; padding: 1.75rem 1.5rem; }
+    .how-num { font-family: var(--font-mono); font-size: 11px; color: var(--mid); margin-bottom: 1rem; }
+    .how-cell h3 { margin-bottom: 0.5rem; }
+    .how-cell p { font-size: 14px; color: #555; line-height: 1.55; }
+    .how-photo { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; margin-top: 2rem; }
+    .proof-section { background: white; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+    .proof-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .proof-stat-block { border-left: 2px solid var(--purple); padding-left: 1.25rem; margin-bottom: 1.5rem; }
+    .proof-stat { font-size: 2.2rem; font-weight: 500; letter-spacing: -0.03em; }
+    .proof-stat-label { font-size: 14px; color: var(--mid); margin-top: 2px; }
+    .proof-photo { width: 100%; height: 340px; object-fit: cover; border-radius: 12px; margin-bottom: 1.25rem; }
+    .miyawaki-note {
+      background: rgba(123,63,228,0.06); border-left: 2px solid var(--purple);
+      border-radius: 0 8px 8px 0; padding: 1rem 1.25rem;
+      font-size: 14px; color: #444; line-height: 1.6; margin-top: 1.5rem;
+    }
+    .audience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .audience-card { background: white; border: 0.5px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+    .audience-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 1rem; }
+    .icon-purple { background: rgba(123,63,228,0.1); }
+    .icon-green { background: rgba(45,184,75,0.1); }
+    .icon-gray { background: rgba(0,0,0,0.05); }
+    .audience-card h3 { margin-bottom: 0.5rem; }
+    .audience-card p { font-size: 14px; color: #555; line-height: 1.55; }
+    .cta-section { text-align: center; padding: 5rem 0; }
+    .cta-section p { color: var(--mid); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    @media (max-width: 768px) {
+      .proof-inner { grid-template-columns: 1fr; }
+      .hero-content { padding: 0 1.25rem 3rem; }
+      .photo-caption { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="25" cy="25" r="22" fill="#7B3FE4"/>
+      <circle cx="55" cy="25" r="22" fill="#2DB84B"/>
+      <circle cx="25" cy="25" r="12" fill="#F5F5F0"/>
+      <circle cx="55" cy="25" r="12" fill="#F5F5F0"/>
+      <polygon points="25,10 20,22 30,22" fill="#2DB84B"/>
+      <rect x="22" y="22" width="6" height="8" fill="#2DB84B"/>
+    </svg>
+    Nature Contact
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="pages/dashboard.html">Live data</a></li>
+    <li><a href="pages/about.html">About</a></li>
+    <li><a href="pages/mabata.html">Mabata</a></li>
+    <li><a href="pages/contact.html" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <img class="hero-photo" src="images/canopy-lookup.jpg" alt="Looking up through a mature layered forest canopy, blue sky visible through autumn leaves" />
+  <div class="hero-scrim"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Urban forest monitoring · Montréal</p>
+    <h1 class="hero-headline">Know if your trees are <em>working</em> — and prove it.</h1>
+    <p class="hero-sub">Nature Contact gives municipalities, universities, and community planters the data to make real decisions, meet sustainability commitments, and show results to the people who need to see them.</p>
+    <div class="hero-actions">
+      <a href="pages/dashboard.html" class="btn-light">See live station data →</a>
+      <a href="pages/contact.html" class="btn-ghost">Become a founding partner</a>
+    </div>
+  </div>
+  <p class="photo-caption">Belvédère Terry Fox · Montréal · 2025</p>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <h2>Plant it. Power it. Watch what happens.</h2>
+    <div class="how-grid">
+      <div class="how-cell">
+        <div class="how-num">01</div>
+        <h3>Deploy on day one</h3>
+        <p>A solar-powered monitoring station goes in on planting day. No grid connection, no permits, no setup beyond opening the case.</p>
+      </div>
+      <div class="how-cell">
+        <div class="how-num">02</div>
+        <h3>Data starts immediately</h3>
+        <p>Bird species, light levels, temperature, and soundscape data stream continuously to a shared dashboard via cellular connection.</p>
+      </div>
+      <div class="how-cell">
+        <div class="how-num">03</div>
+        <h3>Compare across sites</h3>
+        <p>Track biodiversity and canopy closure over months and years. Compare your planting to others in the network — same method, different site.</p>
+      </div>
+      <div class="how-cell">
+        <div class="how-num">04</div>
+        <h3>Report with confidence</h3>
+        <p>Show your council, your funder, or your community what the data says. Not just trees planted — trees that are working.</p>
+      </div>
+    </div>
+    <img class="how-photo" src="images/fieldwork-summer.jpg" alt="Researcher with clipboard recording data among dense green planting at the tiny forest" />
+  </div>
+</section>
+
+<section class="proof-section">
+  <div class="container">
+    <div class="proof-inner">
+      <div>
+        <p class="eyebrow">The problem we're solving</p>
+        <h2>A billion trees planted. Almost none monitored.</h2>
+        <div class="proof-stat-block" style="margin-top:1.5rem">
+          <div class="proof-stat">~1 billion</div>
+          <div class="proof-stat-label">trees planted across Canada</div>
+        </div>
+        <div class="proof-stat-block">
+          <div class="proof-stat">$5M</div>
+          <div class="proof-stat-label">spent on trees in Montréal alone — with no systematic outcome tracking</div>
+        </div>
+        <div class="proof-stat-block">
+          <div class="proof-stat">1 person</div>
+          <div class="proof-stat-label">responsible for monitoring all of Montréal's urban trees</div>
+        </div>
+        <p style="font-size:14px;color:#555;margin-top:1rem;line-height:1.7">The dominant metric today is how many trees were planted — not whether they survived, whether they're in the right locations, or whether they're actually sequestering carbon.</p>
+      </div>
+      <div>
+        <img class="proof-photo" src="images/team-street.jpg" alt="Team measuring trees at Saint-Jacques and Wilson, Montréal, with city street and autumn trees visible behind" />
+        <div class="card">
+          <p class="eyebrow">The Miyawaki method</p>
+          <h3 style="margin-bottom:0.75rem">Dense, layered urban forests that establish fast</h3>
+          <p style="font-size:14px;color:#555;line-height:1.6">Up to 600 trees per tennis-court-sized area, planted in four canopy layers with prepared soil to accelerate root networks. The method is widely used across Europe and Asia — Quebec is only beginning to adopt it, and has no baseline monitoring data yet.</p>
+          <div class="miyawaki-note">Nature Contact is building that baseline — starting in Montréal.</div>
+          <div style="margin-top:1.25rem;display:flex;gap:8px;flex-wrap:wrap">
+            <span class="tag tag-purple">600 trees / tennis court</span>
+            <span class="tag tag-green">4-layer canopy</span>
+            <span class="tag tag-green">Open-source data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow">Who it's for</p>
+    <h2>Built for the people responsible for urban green space</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-icon icon-purple">🏛️</div>
+        <h3>Municipalities</h3>
+        <p>Get outcome data for tree planting programmes. Report to council with evidence, not estimates.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon icon-green">🌲</div>
+        <h3>Community planters</h3>
+        <p>Members of the Green Communities Canada network and local tiny-forest groups planting with the Miyawaki method.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon icon-purple">🎓</div>
+        <h3>Universities & institutions</h3>
+        <p>Meet net-zero commitments with verified data. Compare your planting strategy against a growing network of monitored sites.</p>
+      </div>
+      <div class="audience-card">
+        <div class="audience-icon icon-gray">🔭</div>
+        <h3>Researchers</h3>
+        <p>Access open-source biodiversity and microclimate data across urban forest sites for carbon modelling and ecology studies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container-narrow">
+    <p class="eyebrow">Get involved</p>
+    <h2>We're placing our first monitoring stations this fall</h2>
+    <p>We're looking for three or four founding partner sites across Canada. If you're managing a planting and want real data from day one, let's talk.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="pages/contact.html" class="btn btn-primary">Become a founding partner</a>
+      <a href="pages/dashboard.html" class="btn btn-outline">See the live dashboard</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nature Contact. Montréal, Québec.</p>
+  <nav><ul class="nav-links">
+    <li><a href="pages/dashboard.html">Live data</a></li>
+    <li><a href="pages/about.html">About</a></li>
+    <li><a href="pages/mabata.html">Mabata</a></li>
+    <li><a href="pages/contact.html">Contact</a></li>
+  </ul></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get in touch — Nature Contact</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-header { padding: 4rem 0 3rem; border-bottom: 0.5px solid var(--border); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--black); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      font-size: 14px;
+      font-family: var(--font-body);
+      background: white;
+      border: 0.5px solid rgba(0,0,0,0.2);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--purple);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236B6B6B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+    .submit-btn { width: 100%; padding: 12px; font-size: 15px; font-weight: 500; background: var(--purple); color: white; border: none; border-radius: 6px; cursor: pointer; font-family: var(--font-body); transition: opacity 0.15s; }
+    .submit-btn:hover { opacity: 0.88; }
+    .sidebar-block { margin-bottom: 2rem; }
+    .sidebar-block h3 { font-size: 15px; margin-bottom: 0.5rem; }
+    .sidebar-block p { font-size: 14px; color: #555; line-height: 1.6; }
+    .contact-link { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--purple); margin-top: 0.5rem; }
+    .reason-list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 8px; }
+    .reason-list li { display: flex; gap: 10px; font-size: 14px; color: #444; line-height: 1.5; }
+    .reason-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); margin-top: 6px; flex-shrink: 0; }
+    .success-msg { display: none; background: rgba(45,184,75,0.1); border: 0.5px solid rgba(45,184,75,0.3); border-radius: 8px; padding: 1.25rem 1.5rem; font-size: 14px; color: #1a6b2a; line-height: 1.6; margin-top: 1rem; }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="25" cy="25" r="22" fill="#7B3FE4"/>
+      <circle cx="55" cy="25" r="22" fill="#2DB84B"/>
+      <circle cx="25" cy="25" r="12" fill="#F5F5F0"/>
+      <circle cx="55" cy="25" r="12" fill="#F5F5F0"/>
+      <polygon points="25,10 20,22 30,22" fill="#2DB84B"/>
+      <rect x="22" y="22" width="6" height="8" fill="#2DB84B"/>
+    </svg>
+    Nature Contact
+  </div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="dashboard.html">Live data</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mabata.html">Mabata</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="container-narrow">
+    <p class="eyebrow">Contact</p>
+    <h1 style="font-size:2.4rem">Let's talk about your planting</h1>
+    <p style="color:var(--mid);margin-top:0.75rem;font-size:1rem">We're placing our first monitoring stations this fall and looking for founding partner sites.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="org">Organisation</label>
+            <input type="text" id="org" name="org" placeholder="City of Kingston, Green Communities Canada, etc." />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@organisation.ca" required />
+          </div>
+          <div class="form-group">
+            <label for="reason">What describes you best?</label>
+            <select id="reason" name="reason">
+              <option value="">Select one...</option>
+              <option value="municipality">Municipality or city department</option>
+              <option value="community">Community planting group</option>
+              <option value="university">University or institution</option>
+              <option value="researcher">Researcher or academic</option>
+              <option value="funder">Funder or foundation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about your planting (optional)</label>
+            <textarea id="message" name="message" placeholder="Where is it, how many trees, what method, what questions do you need answered..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send message</button>
+          <div class="success-msg" id="success-msg">
+            Thanks — we'll be in touch within a few days. If you're considering a founding partner site, we'll set up a short call to learn more about your planting.
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="sidebar-block">
+          <h3>Who we want to hear from</h3>
+          <ul class="reason-list">
+            <li><span class="reason-dot"></span>Municipalities that have planted trees for sustainability targets and don't have outcome data</li>
+            <li><span class="reason-dot"></span>Green Communities Canada members using the Miyawaki method who want to monitor biodiversity over time</li>
+            <li><span class="reason-dot"></span>Universities and institutions trying to verify sustainability commitments with real data</li>
+            <li><span class="reason-dot"></span>Researchers studying urban biodiversity, soundscape ecology, or carbon sequestration</li>
+            <li><span class="reason-dot"></span>Funders interested in supporting urban forest monitoring infrastructure in Canada</li>
+          </ul>
+        </div>
+
+        <div class="divider" style="margin:1.5rem 0"></div>
+
+        <div class="sidebar-block">
+          <h3>What founding partnership means</h3>
+          <p>We're placing three to four stations this fall at no cost to founding partners. In return, we ask for honest feedback on what the data shows you, what questions it doesn't answer, and what would make it more useful. You help us build the right product. You get real monitoring data from day one.</p>
+        </div>
+
+        <div class="divider" style="margin:1.5rem 0"></div>
+
+        <div class="sidebar-block">
+          <h3>Based in Montréal</h3>
+          <p style="font-size:14px;color:#555">Our team works across McGill and Concordia. Our first station is already in the field near the Concordia Loyola campus, covering Belvédère Terry Fox.</p>
+          <a class="contact-link" href="mailto:hello@gonaturecontact.ca">hello@gonaturecontact.ca</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nature Contact. Montréal, Québec.</p>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Live data</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mabata.html">Mabata</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(()=>{
+    btn.style.display='none';
+    document.getElementById('success-msg').style.display='block';
+  }, 800);
+}
+</script>
+</body>
+</html>

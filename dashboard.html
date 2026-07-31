@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Station Data — Nature Contact</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-header { padding: 3rem 0 2rem; border-bottom: 0.5px solid var(--border); }
+    .token-bar { background: white; border: 0.5px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 2rem 0 1.5rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .token-bar label { font-size: 13px; color: var(--mid); white-space: nowrap; }
+    .token-bar input { flex: 1; min-width: 180px; font-size: 13px; font-family: var(--font-mono); background: #f8f8f5; border: 0.5px solid var(--border); border-radius: 6px; padding: 7px 12px; outline: none; color: var(--black); }
+    .token-bar input:focus { border-color: var(--purple); }
+    .token-bar button { font-size: 13px; padding: 7px 16px; background: var(--purple); color: white; border: none; border-radius: 6px; cursor: pointer; font-family: var(--font-body); font-weight: 500; }
+    .token-bar button:hover { opacity: 0.88; }
+    .demo-badge { font-size: 11px; padding: 3px 9px; border-radius: 4px; background: rgba(186,117,23,0.1); color: #854F0B; font-family: var(--font-mono); white-space: nowrap; }
+    .live-badge { font-size: 11px; padding: 3px 9px; border-radius: 4px; background: rgba(45,184,75,0.12); color: #1a8a32; font-family: var(--font-mono); display: none; white-space: nowrap; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+    .metric { background: #f8f8f5; border-radius: 8px; padding: 14px 16px; }
+    .metric-label { font-size: 12px; color: var(--mid); margin-bottom: 4px; }
+    .metric-value { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: var(--black); }
+    .metric-unit { font-size: 11px; color: #aaa; margin-top: 1px; font-family: var(--font-mono); }
+    .chart-section { background: white; border: 0.5px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    .chart-section-label { font-size: 13px; font-weight: 500; color: var(--black); margin-bottom: 4px; }
+    .chart-section-sub { font-size: 12px; color: var(--mid); margin-bottom: 1rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+    .legend span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--mid); }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .chart-wrap { position: relative; width: 100%; }
+    .species-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; }
+    .species-card { background: white; border: 0.5px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .species-name { font-size: 13px; font-weight: 500; color: var(--black); }
+    .species-sci { font-size: 11px; color: var(--mid); margin: 2px 0 8px; font-style: italic; }
+    .bar-bg { height: 4px; background: #eee; border-radius: 2px; }
+    .bar-fill { height: 4px; border-radius: 2px; background: var(--purple); }
+    .species-count { font-size: 11px; color: var(--mid); margin-top: 5px; font-family: var(--font-mono); }
+    .context-note { font-size: 12px; color: var(--mid); margin-top: 10px; line-height: 1.55; }
+    .field-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .field-photo-card { border-radius: 10px; overflow: hidden; border: 0.5px solid var(--border); }
+    .field-photo-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .field-photo-caption { padding: 10px 12px; background: white; font-size: 12px; color: var(--mid); font-family: var(--font-mono); }
+    @media (max-width: 640px) { .field-photos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="25" cy="25" r="22" fill="#7B3FE4"/>
+      <circle cx="55" cy="25" r="22" fill="#2DB84B"/>
+      <circle cx="25" cy="25" r="12" fill="#F5F5F0"/>
+      <circle cx="55" cy="25" r="12" fill="#F5F5F0"/>
+      <polygon points="25,10 20,22 30,22" fill="#2DB84B"/>
+      <rect x="22" y="22" width="6" height="8" fill="#2DB84B"/>
+    </svg>
+    Nature Contact
+  </div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="dashboard.html">Live data</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mabata.html">Mabata</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <p class="eyebrow">Field station · Montréal</p>
+    <h1 style="font-size:2rem">NIPI-PUC-17488</h1>
+    <p style="color:var(--mid);font-size:14px;margin-top:4px">Concordia Loyola campus — grid covers Belvédère Terry Fox</p>
+  </div>
+</div>
+
+<section style="padding:2rem 0 4rem">
+  <div class="container">
+
+    <div class="token-bar">
+      <label for="token-input">Station token</label>
+      <input id="token-input" type="password" placeholder="Paste auth token to load live data" />
+      <button onclick="connectLive()">Connect live</button>
+      <span class="demo-badge" id="demo-badge">Demo — May 2025</span>
+      <span class="live-badge" id="live-badge">● Live</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Species detected</div>
+        <div class="metric-value" id="m-species" style="color:var(--purple)">47</div>
+        <div class="metric-unit">unique species</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Total detections</div>
+        <div class="metric-value" id="m-detections">3,241</div>
+        <div class="metric-unit">May 1–31</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg temperature</div>
+        <div class="metric-value" id="m-temp">14.3°</div>
+        <div class="metric-unit">Celsius</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Light trend</div>
+        <div class="metric-value" style="color:var(--green)">↓ 16%</div>
+        <div class="metric-unit">canopy closing</div>
+      </div>
+    </div>
+
+    <div class="chart-section">
+      <div class="chart-section-label">Daily detections — May 2025</div>
+      <div class="chart-section-sub">Bird calls identified per day, with unique species count</div>
+      <div class="legend">
+        <span><span class="swatch" style="background:#7B3FE4"></span>Detections</span>
+        <span><span class="swatch" style="background:#2DB84B"></span>Unique species</span>
+      </div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="chart-detections" role="img" aria-label="Daily bird detections May 2025, peaking mid-month during spring migration">Daily detections ranged from 68 to 160, peaking mid-month during spring migration.</canvas>
+      </div>
+    </div>
+
+    <div class="chart-section">
+      <div class="chart-section-label">Light & temperature — canopy proxy</div>
+      <div class="chart-section-sub">Declining light levels through May indicate leaf cover developing — a measurable proxy for canopy closure</div>
+      <div class="legend">
+        <span><span class="swatch" style="background:#EF9F27"></span>Light (klux)</span>
+        <span><span class="swatch" style="background:#D85A30"></span>Temperature (°C)</span>
+      </div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="chart-env" role="img" aria-label="Light levels declining through May as canopy develops, temperature rising gradually">Light declined from 61 to 49 klux through May. Temperature rose from 8°C to 15°C.</canvas>
+      </div>
+      <p class="context-note">Light decline over the growing season is a direct proxy for canopy closure — a measure of planting maturity that no existing programme currently captures systematically.</p>
+    </div>
+
+    <div class="chart-section">
+      <div class="chart-section-label">Top species — May 2025</div>
+      <div class="chart-section-sub">Species appropriate to Montréal spring migration period</div>
+      <div class="species-grid" id="species-grid"></div>
+    </div>
+
+    <div class="field-photos">
+      <div class="field-photo-card">
+        <img src="../images/ladybug.jpg" alt="Ladybug surrounded by ants on a leaf in the tiny forest — evidence of invertebrate biodiversity establishing" />
+        <div class="field-photo-caption">Invertebrate activity · NDG tiny forest · 2025</div>
+      </div>
+      <div class="field-photo-card">
+        <img src="../images/trail-cam.jpg" alt="Trail camera with antenna being held against a pine trunk in the forest" />
+        <div class="field-photo-caption">Trail camera deployment · Belvédère Terry Fox · 2025</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nature Contact. Montréal, Québec.</p>
+  <nav><ul class="nav-links">
+    <li><a href="dashboard.html">Live data</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mabata.html">Mabata</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const days = Array.from({length:31},(_,i)=>`May ${i+1}`);
+const detectionData = [72,68,81,95,110,124,138,152,160,148,143,136,129,118,108,99,112,126,134,128,119,107,98,91,85,88,94,101,97,89,82];
+const speciesData = [18,17,21,24,27,29,32,35,37,34,33,31,30,28,26,24,27,30,32,30,28,26,24,22,21,22,24,26,24,22,20];
+const lightData = [58,61,65,67,68,67,66,65,63,62,60,61,62,60,58,57,58,59,57,56,55,54,53,52,51,52,53,52,51,50,49];
+const tempData = [8,9,10,11,12,13,14,15,15,16,16,15,14,13,12,13,14,15,16,16,15,14,15,16,17,17,16,15,14,14,15];
+const topSpecies = [
+  {name:"American Robin",sci:"Turdus migratorius",count:312},
+  {name:"Black-capped Chickadee",sci:"Poecile atricapillus",count:287},
+  {name:"Yellow Warbler",sci:"Setophaga petechia",count:198},
+  {name:"House Sparrow",sci:"Passer domesticus",count:176},
+  {name:"European Starling",sci:"Sturnus vulgaris",count:154},
+  {name:"White-throated Sparrow",sci:"Zonotrichia albicollis",count:143},
+  {name:"Common Grackle",sci:"Quiscalus quiscula",count:128},
+  {name:"Red-winged Blackbird",sci:"Agelaius phoeniceus",count:119},
+  {name:"Baltimore Oriole",sci:"Icterus galbula",count:98},
+  {name:"Ruby-throated Hummingbird",sci:"Archilochus colubris",count:72},
+  {name:"Swainson's Thrush",sci:"Catharus ustulatus",count:64},
+  {name:"Magnolia Warbler",sci:"Setophaga magnolia",count:57}
+];
+function renderSpecies(list){
+  const max=list[0].count;
+  document.getElementById('species-grid').innerHTML=list.map(s=>`
+    <div class="species-card">
+      <div class="species-name">${s.name}</div>
+      <div class="species-sci">${s.sci}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(s.count/max*100)}%"></div></div>
+      <div class="species-count">${s.count.toLocaleString()} detections</div>
+    </div>`).join('');
+}
+renderSpecies(topSpecies);
+const sharedOpts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11},color:'#6B6B6B',maxRotation:45,autoSkip:true,maxTicksLimit:10},grid:{display:false}},y:{ticks:{font:{size:11},color:'#6B6B6B'},grid:{color:'rgba(0,0,0,0.06)'}}}};
+new Chart(document.getElementById('chart-detections'),{type:'bar',data:{labels:days,datasets:[
+  {label:'Detections',data:detectionData,backgroundColor:'rgba(123,63,228,0.65)',yAxisID:'y'},
+  {label:'Species',data:speciesData,type:'line',borderColor:'#2DB84B',backgroundColor:'rgba(45,184,75,0.08)',borderWidth:2,pointRadius:0,fill:true,yAxisID:'y2'}
+]},options:{...sharedOpts,scales:{
+  x:{ticks:{font:{size:11},color:'#6B6B6B',maxRotation:45,autoSkip:true,maxTicksLimit:10},grid:{display:false}},
+  y:{position:'left',ticks:{font:{size:11},color:'#6B6B6B'},grid:{color:'rgba(0,0,0,0.06)'},title:{display:true,text:'Detections',font:{size:11},color:'#6B6B6B'}},
+  y2:{position:'right',ticks:{font:{size:11},color:'#2DB84B'},grid:{display:false},title:{display:true,text:'Species',font:{size:11},color:'#2DB84B'}}
+}}});
+new Chart(document.getElementById('chart-env'),{type:'line',data:{labels:days,datasets:[
+  {label:'Light (klux)',data:lightData,borderColor:'#EF9F27',backgroundColor:'rgba(239,159,39,0.07)',borderWidth:2,pointRadius:0,fill:true,yAxisID:'y'},
+  {label:'Temp (°C)',data:tempData,borderColor:'#D85A30',borderWidth:2,pointRadius:0,borderDash:[4,3],fill:false,yAxisID:'y2'}
+]},options:{...sharedOpts,scales:{
+  x:{ticks:{font:{size:11},color:'#6B6B6B',maxRotation:45,autoSkip:true,maxTicksLimit:10},grid:{display:false}},
+  y:{position:'left',ticks:{font:{size:11},color:'#6B6B6B'},grid:{color:'rgba(0,0,0,0.06)'},title:{display:true,text:'Light (klux)',font:{size:11},color:'#6B6B6B'}},
+  y2:{position:'right',ticks:{font:{size:11},color:'#D85A30'},grid:{display:false},title:{display:true,text:'Temp °C',font:{size:11},color:'#D85A30'}}
+}}});
+async function connectLive(){
+  const token=document.getElementById('token-input').value.trim();
+  if(!token){alert('Please enter a station token.');return;}
+  const btn=document.querySelector('.token-bar button');
+  btn.textContent='Connecting...';btn.disabled=true;
+  try{
+    const r=await fetch(`https://app.birdweather.com/api/v1/stations/${token}/stats?period=month`);
+    if(!r.ok)throw new Error('API error '+r.status);
+    const d=await r.json();
+    document.getElementById('m-species').textContent=d.species_count??d.speciesCount??'—';
+    document.getElementById('m-detections').textContent=(d.detection_count??d.detectionCount??0).toLocaleString();
+    document.getElementById('demo-badge').style.display='none';
+    document.getElementById('live-badge').style.display='inline-block';
+    btn.textContent='Connected ✓';
+  }catch(e){
+    alert('Could not connect: '+e.message);
+    btn.textContent='Connect live';btn.disabled=false;
+  }
+}
+</script>
+</body>
+</html>

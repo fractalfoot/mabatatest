@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mabata — a global framework for sustainability accounting</title>
+  <meta name="description" content="Mabata turns open-source monitoring data — like BirdWeather biodiversity readings — into verified sustainability reports you can show your council, funder, or community." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-header { padding: 4rem 0 3rem; border-bottom: 0.5px solid var(--border); background: linear-gradient(180deg, rgba(123,63,228,0.05), transparent); position: relative; }
+    .duck-corner { position: absolute; top: 1.5rem; left: 2rem; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; border: 0.5px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .duck-corner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 640px) { .duck-corner { width: 56px; height: 56px; top: 1rem; left: 1rem; } }
+    .mabata-eyebrow-row { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+    .mabata-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--purple); display: flex; align-items: center; justify-content: center; color: white; font-family: var(--font-mono); font-size: 14px; font-weight: 500; flex-shrink: 0; }
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 2.5rem; }
+    .flow-cell { background: white; padding: 1.75rem 1.5rem; position: relative; }
+    .flow-num { font-family: var(--font-mono); font-size: 11px; color: var(--mid); margin-bottom: 1rem; }
+    .flow-cell h3 { margin-bottom: 0.5rem; }
+    .flow-cell p { font-size: 14px; color: #555; line-height: 1.55; }
+    .flow-example { margin-top: 0.85rem; font-size: 12px; color: var(--purple); font-family: var(--font-mono); background: rgba(123,63,228,0.06); border-radius: 6px; padding: 6px 10px; display: inline-block; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+    .why-stat-block { border-left: 2px solid var(--purple); padding-left: 1.25rem; margin-bottom: 1.5rem; }
+    .why-stat { font-size: 1.9rem; font-weight: 500; letter-spacing: -0.03em; }
+    .why-stat-label { font-size: 14px; color: var(--mid); margin-top: 2px; }
+    .instrument-row { display: flex; flex-direction: column; gap: 10px; margin-top: 1.25rem; }
+    .instrument-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: white; border: 0.5px solid var(--border); border-radius: 8px; }
+    .instrument-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-top: 5px; flex-shrink: 0; }
+    .instrument-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+    .instrument-desc { font-size: 13px; color: #555; line-height: 1.5; }
+    .report-preview { background: white; border: 0.5px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
+    .report-preview-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+    .report-preview-title { font-size: 13px; font-weight: 500; }
+    .report-preview-tag { font-family: var(--font-mono); font-size: 10px; color: var(--mid); }
+    .report-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 0.5px solid var(--border); font-size: 13px; }
+    .report-row span:first-child { color: var(--mid); }
+    .report-row span:last-child { font-weight: 500; }
+    .join-section { background: white; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+    .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; align-items: start; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--black); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; font-size: 14px; font-family: var(--font-body); background: var(--offwhite);
+      border: 0.5px solid rgba(0,0,0,0.2); border-radius: 6px; padding: 10px 14px; color: var(--black);
+      outline: none; transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--purple); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236B6B6B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+    .submit-btn { width: 100%; padding: 12px; font-size: 15px; font-weight: 500; background: var(--purple); color: white; border: none; border-radius: 6px; cursor: pointer; font-family: var(--font-body); transition: opacity 0.15s; }
+    .submit-btn:hover { opacity: 0.88; }
+    .success-msg { display: none; background: rgba(45,184,75,0.1); border: 0.5px solid rgba(45,184,75,0.3); border-radius: 8px; padding: 1.25rem 1.5rem; font-size: 14px; color: #1a6b2a; line-height: 1.6; margin-top: 1rem; }
+    .sidebar-block { margin-bottom: 2rem; }
+    .sidebar-block h3 { font-size: 15px; margin-bottom: 0.5rem; }
+    .sidebar-block p { font-size: 14px; color: #555; line-height: 1.6; }
+    @media (max-width: 768px) {
+      .why-grid, .join-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="25" cy="25" r="22" fill="#7B3FE4"/>
+      <circle cx="55" cy="25" r="22" fill="#2DB84B"/>
+      <circle cx="25" cy="25" r="12" fill="#F5F5F0"/>
+      <circle cx="55" cy="25" r="12" fill="#F5F5F0"/>
+      <polygon points="25,10 20,22 30,22" fill="#2DB84B"/>
+      <rect x="22" y="22" width="6" height="8" fill="#2DB84B"/>
+    </svg>
+    Nature Contact
+  </div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="dashboard.html">Live data</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mabata.html">Mabata</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="duck-corner">
+    <img src="../images/mabata-duck.png" alt="A duck swimming — Mabata means 'duck' in Swahili" />
+  </div>
+  <div class="container-narrow">
+    <div class="mabata-eyebrow-row">
+      <div class="mabata-mark">M</div>
+      <p class="eyebrow" style="margin-bottom:0">A Nature Contact initiative</p>
+    </div>
+    <h1 style="font-size:2.4rem">Mabata: one framework to account for sustainability, anywhere.</h1>
+    <p style="color:var(--mid);margin-top:0.75rem;font-size:1.05rem;max-width:620px;line-height:1.6">Plant trees. Restore a wetland. Cut emissions. Whatever the initiative, Mabata connects the open-source data from the instruments monitoring it — starting with BirdWeather biodiversity sensors — into one verified report you can actually show people.</p>
+    <div style="display:flex;gap:12px;margin-top:2rem;flex-wrap:wrap">
+      <a href="#join" class="btn btn-primary">Join Mabata →</a>
+      <a href="../pages/dashboard.html" class="btn btn-outline">See it in action</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <h2>Act. Monitor. Get a report that holds up.</h2>
+    <div class="flow-grid">
+      <div class="flow-cell">
+        <div class="flow-num">01</div>
+        <h3>Run your initiative</h3>
+        <p>Plant a tiny forest, restore a shoreline, install a green roof — whatever action your sustainability commitment is built on.</p>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-num">02</div>
+        <h3>Connect a monitor</h3>
+        <p>Set up an open-data instrument at the site — a BirdWeather PUC for biodiversity, for example. No proprietary lock-in, no manual surveys.</p>
+        <span class="flow-example">e.g. BirdWeather → BirdNET</span>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-num">03</div>
+        <h3>Mabata checks the data</h3>
+        <p>Mabata pulls the open-source readings from your device, applies a common accounting framework, and tracks change over time — automatically.</p>
+      </div>
+      <div class="flow-cell">
+        <div class="flow-num">04</div>
+        <h3>Get your report</h3>
+        <p>A clear, standardized report of what your initiative has actually accomplished — ready for your council, your board, or your community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join-section">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2>Every project measures impact differently — if it measures at all.</h2>
+        <div class="why-stat-block" style="margin-top:1.5rem">
+          <div class="why-stat">No shared standard</div>
+          <div class="why-stat-label">sustainability initiatives report outcomes in whatever format they invent themselves</div>
+        </div>
+        <div class="why-stat-block">
+          <div class="why-stat">Data stays siloed</div>
+          <div class="why-stat-label">readings from monitoring devices rarely make it into a report anyone outside the project can trust</div>
+        </div>
+        <div class="why-stat-block">
+          <div class="why-stat">Trees planted ≠ trees working</div>
+          <div class="why-stat-label">the same gap Nature Contact found in Montréal shows up everywhere sustainability is measured by activity, not outcome</div>
+        </div>
+        <p style="font-size:14px;color:#555;margin-top:1rem;line-height:1.7">Mabata exists to give every kind of sustainability initiative — not just tree planting — one open, verifiable accounting framework, built from data that's already public.</p>
+      </div>
+      <div>
+        <p class="eyebrow">First integration</p>
+        <h3 style="margin-bottom:0.75rem">Biodiversity, via BirdWeather</h3>
+        <p style="font-size:14px;color:#555;line-height:1.6;margin-bottom:1rem">Mabata's first framework module tracks biodiversity outcomes using open BirdWeather / BirdNET data — the same instrument behind Nature Contact's own monitoring stations.</p>
+        <div class="instrument-row">
+          <div class="instrument-item">
+            <div class="instrument-dot"></div>
+            <div>
+              <div class="instrument-name">Species richness</div>
+              <div class="instrument-desc">Number of distinct species detected at your site over time, pulled directly from open BirdWeather data.</div>
+            </div>
+          </div>
+          <div class="instrument-item">
+            <div class="instrument-dot"></div>
+            <div>
+              <div class="instrument-name">Detection trend</div>
+              <div class="instrument-desc">Change in activity and detections as the planting or restoration matures.</div>
+            </div>
+          </div>
+          <div class="instrument-item">
+            <div class="instrument-dot"></div>
+            <div>
+              <div class="instrument-name">Site comparison</div>
+              <div class="instrument-desc">How your outcomes compare to similar initiatives already in the Mabata network.</div>
+            </div>
+          </div>
+        </div>
+        <div class="report-preview">
+          <div class="report-preview-header">
+            <span class="report-preview-title">Sample Mabata report</span>
+            <span class="report-preview-tag">BIODIVERSITY MODULE</span>
+          </div>
+          <div class="report-row"><span>Species detected</span><span>47 (↑ 12 since baseline)</span></div>
+          <div class="report-row"><span>Data source</span><span>BirdWeather PUC · open</span></div>
+          <div class="report-row"><span>Monitoring period</span><span>May 2025 – present</span></div>
+          <div class="report-row"><span>Verification</span><span>Automated, open-source</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="container">
+    <p class="eyebrow">Join Mabata</p>
+    <h2>Bring your project into the framework</h2>
+    <div class="join-grid">
+      <div>
+        <form id="mabata-form" onsubmit="handleMabataSubmit(event)">
+          <div class="form-group">
+            <label for="m-name">Your name</label>
+            <input type="text" id="m-name" name="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="m-org">Organisation or project</label>
+            <input type="text" id="m-org" name="org" placeholder="City of Kingston, a tiny-forest group, a university lab..." />
+          </div>
+          <div class="form-group">
+            <label for="m-email">Email</label>
+            <input type="email" id="m-email" name="email" placeholder="you@organisation.org" required />
+          </div>
+          <div class="form-group">
+            <label for="m-project">What kind of initiative is it?</label>
+            <select id="m-project" name="project">
+              <option value="">Select one...</option>
+              <option value="tree-planting">Tree planting / urban forest</option>
+              <option value="restoration">Habitat or wetland restoration</option>
+              <option value="green-infrastructure">Green roofs / green infrastructure</option>
+              <option value="emissions">Emissions or energy initiative</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="m-device">Do you already have a monitoring device (e.g. BirdWeather)?</label>
+            <select id="m-device" name="device">
+              <option value="">Select one...</option>
+              <option value="have-birdweather">Yes — already have a BirdWeather device</option>
+              <option value="want-birdweather">No — interested in setting one up</option>
+              <option value="other-device">Have a different open-data device</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="m-message">Tell us about the project (optional)</label>
+            <textarea id="m-message" name="message" placeholder="Where is it, what commitment are you trying to show progress on, what would a good report need to include..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Join Mabata</button>
+          <div class="success-msg" id="mabata-success-msg">
+            Thanks for joining — we'll be in touch about connecting your project's data and getting your first Mabata report set up.
+          </div>
+        </form>
+      </div>
+      <div>
+        <div class="sidebar-block">
+          <h3>Who Mabata is for</h3>
+          <p>Anyone running a sustainability initiative who needs proof it's working — not just proof it happened. Municipalities, universities, community groups, and funders, across any type of project, not only tree planting.</p>
+        </div>
+        <div class="divider" style="margin:1.5rem 0"></div>
+        <div class="sidebar-block">
+          <h3>Why it's open-source</h3>
+          <p>Mabata doesn't run its own sensors. It reads from open-data platforms that already exist — like BirdWeather — so anyone can verify the numbers behind a report, not just trust them.</p>
+        </div>
+        <div class="divider" style="margin:1.5rem 0"></div>
+        <div class="sidebar-block">
+          <h3>Built alongside Nature Contact</h3>
+          <p style="margin-bottom:0.75rem">Mabata grew out of Nature Contact's urban forest monitoring work in Montréal, and is being built as a general framework any sustainability project can plug into.</p>
+          <a class="contact-link" style="color:var(--purple);font-size:14px" href="mailto:hello@gonaturecontact.ca">hello@gonaturecontact.ca</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nature Contact. Montréal, Québec.</p>
+  <nav><ul class="nav-links">
+    <li><a href="dashboard.html">Live data</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mabata.html">Mabata</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+</footer>
+
+<script>
+function handleMabataSubmit(e){
+  e.preventDefault();
+  const btn = document.querySelector('#mabata-form .submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(()=>{
+    btn.style.display='none';
+    document.getElementById('mabata-success-msg').style.display='block';
+  }, 800);
+}
+</script>
+</body>
+</html>
